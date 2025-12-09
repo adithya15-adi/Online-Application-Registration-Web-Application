@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Registration</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Online Registration Form</h2>
+
+    <form id="regForm" method="POST" action="submit.php" novalidate>
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" placeholder="Your full name" />
+      <div class="error-msg" id="nameError"></div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" />
+      <div class="error-msg" id="emailError"></div>
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="text" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="10-digit phone number">
+      <div class="error-msg" id="phoneError"></div>
+
+      <label for="course">Course</label>
+      <select id="course" name="course">
+        <option value="">Select Course</option>
+        <option value="BCA">BCA</option>
+        <option value="BCOM">BCOM</option>
+        <option value="BSc CS">BSc CS</option>
+        <option value="B.Tech">B.Tech</option>
+      </select>
+      <div class="error-msg" id="courseError"></div>
+
+      <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+  </div>
+
+  <!-- success popup -->
+  <div class="popup-bg" id="successPopup" aria-hidden="true">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="success-icon">✔</div>
+      <h3 id="popupTitle">Registration Successful</h3>
+      <p id="popupText">Your application has been received. Click OK to view the formatted data.</p>
+      <button class="popup-btn" id="popupOk">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
